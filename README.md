@@ -6,7 +6,9 @@ An interactive 3D simulation that grows without a cut from the Planck scale (10â
 
 ![The observable universe](gorsel/evren.jpg)
 
-## Run it
+**[Open the simulation](https://blgymtr.github.io/gozlemlenebilir-evren/)**
+
+## Run it locally
 
 Download the repository and open `index.html`. There is no build step and nothing to install. three.js and the font come from a CDN, so you need an internet connection.
 

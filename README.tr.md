@@ -6,7 +6,9 @@ Planck ölçeğinden (10⁻³⁵ m) gözlemlenebilir evrenin kenarına (10²⁷ 
 
 ![Gözlemlenebilir evren](gorsel/evren.jpg)
 
-## Çalıştırma
+**[Simülasyonu aç](https://blgymtr.github.io/gozlemlenebilir-evren/)**
+
+## Bilgisayarında çalıştırma
 
 Depoyu indir ve `index.html` dosyasını aç. Derleme ya da kurulum yok. three.js ve yazı tipi CDN'den geldiği için internet bağlantısı gerekir.
 
