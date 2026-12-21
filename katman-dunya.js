@@ -129,16 +129,17 @@ katman({ id: 'yer', node: 'yer', unit: YER_R, in: [5, 5.6], out: [9.9, 10.4], si
   const tex = karaDokusu();
   const VS = `varying vec3 vO,vW,vV;void main(){vO=position;vW=normalize(mat3(modelMatrix)*position);vec4 w=modelMatrix*vec4(position,1.);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
   const yer = new THREE.Mesh(new THREE.SphereGeometry(.9995, 192, 128), mat(VS, `varying vec3 vO,vW,vV;uniform sampler2D uK;uniform float uBul;
+   float ar(float a,float b,float x){return smoothstep(a-5.,a+5.,x)*(1.-smoothstep(b-5.,b+5.,x));}
    float kara(vec3 p){vec2 u=vec2(atan(-p.z,p.x)/6.2831853+.5,asin(clamp(p.y,-1.,1.))/3.14159265+.5);return textureLod(uK,u,0.).r;}
    float bulut(vec3 p){vec3 q=p*3.;q+=.9*vec3(fbm(q+uT*.012),fbm(q+4.),fbm(q+8.));float e=.55+.45*cos(asin(clamp(p.y,-1.,1.))*6.);float b=fbm(q*1.6+2.)*.75+fbm(q*6.+5.)*.3;return smoothstep(.5,.76,b+.13*e-.05);}
    void main(){vec3 p=normalize(vO);vec3 w=vec3(fbm(p*22.),fbm(p*22.+5.),fbm(p*22.+11.))-.48;float k=kara(normalize(p+w*.028));float L=smoothstep(.44,.54,k);
-   float la=abs(p.y),en=asin(p.y)*57.3,bo=atan(-p.z,p.x)*57.3;float n=fbm(p*9.),n2=fbm(p*40.);
-   float col1=exp(-pow((en-(bo<60.&&bo>-20.?22.:bo>60.&&bo<115.?40.:33.))/(9.),2.))*step(-20.,bo)*step(bo,115.);
-   float col2=exp(-pow((en+25.)/6.,2.))*(step(112.,bo)*step(bo,150.)+.7*step(12.,bo)*step(bo,28.)+.6*step(-73.,bo)*step(bo,-66.))+exp(-pow((en-33.)/7.,2.))*step(-118.,bo)*step(bo,-102.)*.8;
+   float la=abs(p.y),en=asin(p.y)*57.3,bo=atan(-p.z,p.x)*57.3;float n=fbm(p*9.),n2=fbm(p*40.);float bk=bo+(n-.48)*34.;
+   float col1=exp(-pow((en-mix(22.,40.,smoothstep(48.,72.,bo)))/(9.),2.))*ar(-22.,112.,bk);
+   float col2=exp(-pow((en+25.)/6.,2.))*(ar(114.,146.,bk)+.75*ar(11.,25.,bk)+.6*ar(-75.,-65.,bk))+exp(-pow((en-33.)/7.,2.))*ar(-119.,-101.,bk)*.8;
    float muson=exp(-pow((bo-80.)/9.,2.)-pow((en-22.)/9.,2.));float cl=clamp((col1*(1.-muson)+col2)*1.25+(n-.5)*.5,0.,1.);
    vec3 yes=mix(vec3(.022,.07,.018),vec3(.1,.13,.04),smoothstep(.35,.65,n)*smoothstep(.05,.5,la));yes=mix(yes,vec3(.13,.15,.08),smoothstep(.72,.9,la));
    vec3 c=mix(yes,vec3(.42,.28,.14)*(.8+.5*n2),smoothstep(.25,.75,cl));c*=.75+.55*n2;
-   float buz=max(smoothstep(.93,.965,la+(n-.5)*.09),step(p.y,-.86)*L);float gr=step(-60.,bo)*step(bo,-18.)*smoothstep(60.,64.,en);buz=max(buz,gr*L);
+   float buz=max(smoothstep(.93,.965,la+(n-.5)*.09),step(p.y,-.86)*L);float gr=smoothstep(-64.,-56.,bo)*(1.-smoothstep(-24.,-16.,bo))*smoothstep(60.,64.,en);buz=max(buz,gr*L);
    vec3 su=mix(vec3(.008,.035,.095),vec3(.02,.13,.2),smoothstep(.12,.44,k));c=mix(su,c,L);c=mix(c,vec3(.82,.88,.93),buz);
    vec3 W=normalize(vW),V=normalize(vV);float d=dot(W,uL),gun=smoothstep(-.12,.22,d);
    float bl=bulut(p)*uBul;float go=bulut(normalize(p+.012*(transpose(mat3(1.))*W)))*.0;
